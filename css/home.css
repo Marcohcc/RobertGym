@@ -1,0 +1,17 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2.5rem; /* más separación entre botones */
+  max-width: 720px; /* más ancho en desktop */
+  width: 95%;
+
+  margin: auto; /* 👈 lo centra vertical y horizontal */
+  padding: 1rem;
+}
+.item {
+  color: white;
+  padding: 2rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}

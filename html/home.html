@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/home.css" />
+    <title>RobertGym</title>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+      import {
+        getAuth,
+        onAuthStateChanged,
+        signOut,
+        deleteUser,
+        updateProfile,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBo3FpCPHn0ok3KmJJBdETGhHmSHGRbpMI",
+        authDomain: "robertgym-3c61f.firebaseapp.com",
+        databaseURL: "https://robertgym-3c61f-default-rtdb.firebaseio.com",
+        projectId: "robertgym-3c61f",
+        storageBucket: "robertgym-3c61f.firebasestorage.app",
+        messagingSenderId: "988643206807",
+        appId: "1:988643206807:web:0ccc37a720304ba135ebd2",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+          window.location.href = "html/index.html";
+          return;
+        }
+
+        if (!user.displayName) {
+          await user.reload();
+        }
+
+        window._currentUser = user;
+
+        const nombreAMostrar = user.displayName || user.email.split("@")[0];
+        document.getElementById("saludo").textContent =
+          `Bienvenido, ${nombreAMostrar} :)`;
+
+        window._auth = { auth, signOut, deleteUser, updateProfile };
+        window._authReady = true;
+        document.dispatchEvent(new Event("authReady"));
+      });
+    </script>
+  </head>
+
+  <body class="body">
+    <div class="page">
+      <h1 class="titulo-app">RobertGym</h1>
+      <h2 id="saludo"></h2>
+    </div>
+
+    <div class="grid">
+      <button class="btn-chulo" id="btnEntrenamientos">
+        Mis Entrenamientos
+      </button>
+      <button class="btn-chulo" id="btnEjercicios">Mis Ejercicios</button>
+    </div>
+
+    <div class="page" style="margin-top: 1.2rem">
+      <button class="btn-chulo" id="btnCalendario">
+        📅 Calendario del Gym
+      </button>
+    </div>
+
+    <div
+      class="page"
+      style="margin-top: 3rem; gap: 1rem; flex-direction: row; flex-wrap: wrap"
+    >
+      <button class="btn-chulo" id="btnCerrarSesion">Cerrar sesión</button>
+      <button
+        class="btn-chulo"
+        id="eliminarCuenta"
+        style="background: linear-gradient(135deg, #c0392b, #e74c3c)"
+      >
+        Eliminar Cuenta
+      </button>
+    </div>
+
+    <script src="../js/home.js"></script>
+  </body>
+</html>

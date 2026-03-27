@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/calendario.css" />
+    <title>RobertGym - Calendario</title>
+  </head>
+  <body class="body">
+    <div class="page">
+      <h1 class="titulo-app">RobertGym</h1>
+      <h2 id="saludo"></h2>
+    </div>
+
+    <div class="calendario-container">
+      <div class="cal-header">
+        <button class="btn-nav" id="btnAnterior">&#8592;</button>
+        <h2 id="mesAnio"></h2>
+        <button class="btn-nav" id="btnSiguiente">&#8594;</button>
+      </div>
+      <div class="cal-dias-semana">
+        <span>Lun</span><span>Mar</span><span>Mié</span>
+        <span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="leyenda">
+        <span class="leyenda-item"><span class="leyenda-dot libre"></span> Libre</span>
+        <span class="leyenda-item"><span class="leyenda-dot ocupado"></span> Otros</span>
+        <span class="leyenda-item"><span class="leyenda-dot tuyo"></span> Tú</span>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <h3 id="modalFecha"></h3>
+        <p class="modal-subtitulo">Selecciona las horas que estarás en el gym:</p>
+        <div class="horas-grid" id="horasGrid"></div>
+        <div class="modal-botones">
+          <button class="btn-chulo" id="btnGuardar">Guardar</button>
+          <button class="btn-cerrar" id="btnCerrar">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" style="margin-top: 2rem">
+      <button class="btn-chulo" id="btnVolver">&#8592; Volver</button>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+      import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+      import {
+        getDatabase, ref, set, onValue,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBo3FpCPHn0ok3KmJJBdETGhHmSHGRbpMI",
+        authDomain: "robertgym-3c61f.firebaseapp.com",
+        databaseURL: "https://robertgym-3c61f-default-rtdb.firebaseio.com",
+        projectId: "robertgym-3c61f",
+        storageBucket: "robertgym-3c61f.firebasestorage.app",
+        messagingSenderId: "988643206807",
+        appId: "1:988643206807:web:0ccc37a720304ba135ebd2",
+      };
+
+      const app  = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db   = getDatabase(app);
+
+      onAuthStateChanged(auth, (user) => {
+        if (!user) { window.location.href = "index.html"; return; }
+        window._currentUser = user;
+        window._fb = { db, ref, set, onValue };
+        window._firebaseReady = true;
+        document.dispatchEvent(new Event("firebaseReady"));
+      });
+    </script>
+
+    <script src="../js/calendario.js"></script>
+  </body>
+</html>

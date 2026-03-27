@@ -1,0 +1,200 @@
+.titulo-app {
+  color: white;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+  font-size: 2.2rem;
+  margin-bottom: 0.2rem;
+  letter-spacing: 1px;
+}
+
+.calendario-container {
+  max-width: 540px;
+  margin: 0 auto 3rem auto;
+  background: rgba(220, 149, 41, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.cal-header h2 {
+  color: white;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  font-size: 1.3rem;
+  text-transform: capitalize;
+}
+
+.btn-nav {
+  background: linear-gradient(135deg, #ea9b07, #cfb853);
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 1.1rem;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+.btn-nav:hover { transform: scale(1.1); }
+
+.cal-dias-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-weight: 700;
+  color: #f5c842;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.cal-dia {
+  background: rgba(255,255,255,0.12);
+  border-radius: 10px;
+  min-height: 52px;
+  padding: 4px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.cal-dia:hover { background: rgba(234,155,7,0.4); transform: scale(1.05); }
+.cal-dia.vacio { cursor: default; background: transparent; }
+
+.cal-dia.hoy .cal-num {
+  background: linear-gradient(135deg, #ea9b07, #cfb853);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.cal-num { font-weight: 700; color: white; font-size: 0.9rem; }
+
+/* Colores ocupación */
+.cal-dia.ocupado-otro { background: rgba(220, 60, 60, 0.35); }
+.cal-dia.ocupado-yo   { background: rgba(60, 200, 100, 0.35); }
+.cal-dia.ocupado-ambos { background: rgba(234,155,7,0.45); }
+
+.cal-barra {
+  width: 80%;
+  height: 4px;
+  border-radius: 4px;
+  margin-top: 3px;
+}
+.barra-rojo  { background: #e05555; }
+.barra-verde { background: #3dbe6e; }
+.barra-oro   { background: #f5c842; }
+
+/* Leyenda */
+.leyenda {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+.leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: white;
+  font-size: 0.8rem;
+}
+.leyenda-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.leyenda-dot.libre   { background: rgba(255,255,255,0.3); }
+.leyenda-dot.ocupado { background: #e05555; }
+.leyenda-dot.tuyo    { background: #3dbe6e; }
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+}
+.modal-overlay.activo { display: flex; }
+
+.modal {
+  background: rgba(20, 15, 0, 0.95);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 2rem;
+  width: 92%;
+  max-width: 400px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.modal h3 { color: #f5c842; text-align: center; font-size: 1.2rem; }
+.modal-subtitulo { color: rgba(255,255,255,0.7); text-align: center; font-size: 0.88rem; margin: 0; }
+
+/* Grid de horas */
+.horas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.hora-btn {
+  padding: 8px 4px;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  color: white;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+.hora-btn:hover { background: rgba(234,155,7,0.3); border-color: #f5c842; }
+.hora-btn.seleccionado {
+  background: linear-gradient(135deg, #ea9b07, #cfb853);
+  border-color: #f5c842;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(234,155,7,0.5);
+}
+.hora-btn.ocupado-otro {
+  background: rgba(220,60,60,0.3);
+  border-color: #e05555;
+  color: #ffaaaa;
+}
+
+.modal-botones {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+}
+.btn-cerrar {
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 2px solid rgba(255,255,255,0.3);
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.btn-cerrar:hover { background: rgba(255,255,255,0.1); }

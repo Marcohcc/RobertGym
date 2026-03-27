@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/entrenamientos.css" />
+    <title>RobertGym - Entrenamientos</title>
+  </head>
+  <body class="body">
+    <div class="page">
+      <h1 class="titulo-app">RobertGym</h1>
+      <h2 class="subtitulo">Mis Entrenamientos</h2>
+    </div>
+
+    <div class="crear-entreno-box">
+      <h3 class="crear-titulo">➕ Nuevo entrenamiento</h3>
+      <form class="crear-form" id="formEntreno">
+        <input type="text" id="nombreEntreno" placeholder="Ej: Día de pierna, Full body..." required />
+        <button class="btn-chulo" type="submit">Crear</button>
+      </form>
+    </div>
+
+    <div id="listaEntrenamientos"></div>
+
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-entreno">
+        <h3 id="modalTitulo"></h3>
+        <p class="modal-subtitulo">Ejercicios del entrenamiento</p>
+
+        <div id="seriesLista" class="series-lista"></div>
+
+        <div class="add-serie-box">
+          <p class="add-serie-titulo">➕ Añadir ejercicio</p>
+          <div class="add-serie-grid">
+            <label>Ejercicio <select id="selectEjercicio"></select></label>
+            <label>Series    <input type="number" id="inputSeries"  min="1" value="3"  /></label>
+            <label>Reps      <input type="number" id="inputReps"    min="1" value="10" /></label>
+            <label>Descanso (seg) <input type="number" id="inputDescanso" min="0" value="60" /></label>
+          </div>
+          <button class="btn-chulo" id="btnAddSerie">Añadir al entrenamiento</button>
+        </div>
+
+        <div class="modal-botones">
+          <button class="btn-cerrar" id="btnCerrarModal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" style="margin-top: 2rem">
+      <button class="btn-chulo" id="btnVolver">&#8592; Volver</button>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+      import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+      import {
+        getDatabase, ref, set, push, remove, update, onValue,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBo3FpCPHn0ok3KmJJBdETGhHmSHGRbpMI",
+        authDomain: "robertgym-3c61f.firebaseapp.com",
+        databaseURL: "https://robertgym-3c61f-default-rtdb.firebaseio.com",
+        projectId: "robertgym-3c61f",
+        storageBucket: "robertgym-3c61f.firebasestorage.app",
+        messagingSenderId: "988643206807",
+        appId: "1:988643206807:web:0ccc37a720304ba135ebd2",
+      };
+
+      const app  = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db   = getDatabase(app);
+
+      onAuthStateChanged(auth, (user) => {
+        if (!user) { window.location.href = "index.html"; return; }
+        window._currentUser = user;
+        window._fb = { db, ref, set, push, remove, update, onValue };
+        window._firebaseReady = true;
+        document.dispatchEvent(new Event("firebaseReady"));
+      });
+    </script>
+
+    <script src="../js/entrenamientos.js"></script>
+  </body>
+</html>

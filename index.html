@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/inicio.css" />
+    <title>RobertGym</title>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+      import {
+        getAuth,
+        onAuthStateChanged,
+        signInWithEmailAndPassword,
+        createUserWithEmailAndPassword,
+        updateProfile,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBo3FpCPHn0ok3KmJJBdETGhHmSHGRbpMI",
+        authDomain: "robertgym-3c61f.firebaseapp.com",
+        databaseURL: "https://robertgym-3c61f-default-rtdb.firebaseio.com",
+        projectId: "robertgym-3c61f",
+        storageBucket: "robertgym-3c61f.firebasestorage.app",
+        messagingSenderId: "988643206807",
+        appId: "1:988643206807:web:0ccc37a720304ba135ebd2",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+
+      // Si ya hay sesión activa, ir directo al home
+      onAuthStateChanged(auth, (user) => {
+        if (user) window.location.href = "html/home.html";
+      });
+
+      window._auth = {
+        auth,
+        signInWithEmailAndPassword,
+        createUserWithEmailAndPassword,
+        updateProfile,
+      };
+      window._authReady = true;
+      document.dispatchEvent(new Event("authReady"));
+    </script>
+  </head>
+
+  <body class="body">
+    <div class="page" style="margin-top: 3rem">
+      <h1 class="titulo-app">RobertGym</h1>
+
+      <!-- Pestañas -->
+      <div class="tabs">
+        <button class="tab activo" id="tabLogin" onclick="mostrarTab('login')">
+          Iniciar sesión
+        </button>
+        <button class="tab" id="tabReg" onclick="mostrarTab('registro')">
+          Registrarse
+        </button>
+      </div>
+
+      <!-- Login -->
+      <form class="form" id="formLogin">
+        <h2 style="color: white; text-align: center; margin: 0">
+          Bienvenido de nuevo
+        </h2>
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="Correo electrónico"
+          required
+        />
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Contraseña"
+          required
+        />
+        <p id="loginError" class="error-msg"></p>
+        <button class="btn-chulo" type="submit">Entrar</button>
+      </form>
+
+      <!-- Registro -->
+      <form class="form oculto" id="formRegistro">
+        <h2 style="color: white; text-align: center; margin: 0">
+          Crear cuenta
+        </h2>
+        <input type="text" id="regNombre" placeholder="Tu nombre" required />
+        <input
+          type="email"
+          id="regEmail"
+          placeholder="Correo electrónico"
+          required
+        />
+        <input
+          type="password"
+          id="regPassword"
+          placeholder="Contraseña (mín. 6 caracteres)"
+          required
+        />
+        <p id="regError" class="error-msg"></p>
+        <button class="btn-chulo" type="submit">Crear cuenta</button>
+      </form>
+    </div>
+
+    <script src="../js/inicio.js"></script>
+  </body>
+</html>
